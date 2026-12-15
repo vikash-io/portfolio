@@ -3,9 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
+    "dev": "node scripts/build-static.mjs && python3 scripts/serve-dist.py",
+    "build": "node scripts/build-static.mjs",
+    "start": "python3 scripts/serve-dist.py",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint"
   },
   "dependencies": {

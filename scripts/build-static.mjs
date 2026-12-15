@@ -126,4 +126,6 @@ ${rawCss.replace('@import "tailwindcss";', "")}
 `;
 
 fs.writeFileSync(path.join(outDir, "index.html"), html, "utf8");
+fs.writeFileSync(path.join(outDir, "404.html"), html, "utf8");
+fs.writeFileSync(path.join(outDir, "robots.txt"), "User-agent: *\nAllow: /\n", "utf8");
 console.log("Built", files.length, "modules into dist/");
