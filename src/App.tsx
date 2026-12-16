@@ -339,7 +339,11 @@ function Study({ p }: { p: ProjectCaseStudy }) {
               </h2>
               <p>{p.summary}</p>
               {p.links?.map(([label, url]) => (
-                <a key={url} className="resource" href={url}>
+                <a
+                  key={url}
+                  className={p.slug === "itzu" ? "pill project-live" : "resource"}
+                  href={url}
+                >
                   {label}
                   <ArrowUpRight />
                 </a>
