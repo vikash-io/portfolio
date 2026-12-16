@@ -1,3 +1,4 @@
+import { PortraitLight } from "./PortraitLight";
 import { useEffect, useRef } from "react";
 
 export function Portrait() {
@@ -19,8 +20,8 @@ export function Portrait() {
             const light = host.querySelector(".light")!;
             const drift = host.querySelector(".drift")!;
             const float = gsap.to(drift, {
-              y: -6,
-              rotationZ: 0.32,
+              y: -4,
+              rotationZ: 0.12,
               duration: 4.8,
               repeat: -1,
               yoyo: true,
@@ -42,8 +43,8 @@ export function Portrait() {
               ease: "power2.out",
             });
             function steer(x: number, y: number) {
-              turn(2.4 * x);
-              tilt(-1.6 * y);
+              turn(1.5 * x);
+              tilt(-1 * y);
               slide(7 * x);
               rise(4 * y);
               glow(-15 * x);
@@ -106,23 +107,36 @@ export function Portrait() {
       <svg className="portrait-filters" aria-hidden="true">
         <defs>
           <filter id="portrait-detail" colorInterpolationFilters="sRGB">
-            <feGaussianBlur stdDeviation="1.15" result="soft" />
+            {/* Lift midtones while holding the suit's blacks and the brightest highlights. */}
+            <feComponentTransfer result="lit">
+              <feFuncR
+                type="table"
+                tableValues="0 .15 .315 .48 .635 .76 .86 .938 1"
+              />
+              <feFuncG
+                type="table"
+                tableValues="0 .15 .315 .48 .635 .76 .86 .938 1"
+              />
+              <feFuncB
+                type="table"
+                tableValues="0 .15 .315 .48 .635 .76 .86 .938 1"
+              />
+            </feComponentTransfer>
+            {/* Keep sharpening local to avoid broad halos along the suit and hair. */}
+            <feGaussianBlur in="lit" stdDeviation="1.15" result="soft" />
             <feComposite
-              in="SourceGraphic"
+              in="lit"
               in2="soft"
               operator="arithmetic"
-              k2="1.42"
-              k3="-0.42"
+              k2="1.68"
+              k3="-0.68"
             />
-            <feComponentTransfer>
-              <feFuncR type="gamma" amplitude="1.06" exponent=".88" />
-              <feFuncG type="gamma" amplitude="1.06" exponent=".88" />
-              <feFuncB type="gamma" amplitude="1.06" exponent=".88" />
-            </feComponentTransfer>
           </filter>
         </defs>
       </svg>
-      <div className="light" />
+      <div className="light">
+        <PortraitLight />
+      </div>
       <div className="drift">
         <div className="subject">
           <div className="photo-crop">

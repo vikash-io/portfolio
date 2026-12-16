@@ -966,29 +966,6 @@ textarea {
 .intro > * {
   animation: enter 0.7s both;
 }
-.intro h1 {
-  font-size: clamp(80px, 10.4vw, 148px);
-  animation-delay: 0.06s;
-}
-.intro h3 {
-  font-weight: 590;
-  animation-delay: 0.13s;
-  font-size: clamp(25px, 2.36vw, 36px);
-}
-.roles {
-  font-size: clamp(13px, 1.1vw, 16px);
-  margin: 20px 0 0;
-  line-height: 1.65;
-  animation-delay: 0.2s !important;
-}
-.roles b {
-  margin: 0 4px;
-}
-.intro p {
-  max-width: 510px;
-  margin: 12px 0 28px;
-  animation-delay: 0.27s;
-}
 .intro .actions {
   animation-delay: 0.34s;
   flex-wrap: wrap;
@@ -1052,6 +1029,8 @@ textarea {
   isolation: isolate;
 }
 .portrait {
+  display: grid;
+  place-items: center;
   position: absolute;
   inset: 0;
   pointer-events: none;
@@ -1071,17 +1050,26 @@ textarea {
 .light {
   position: absolute;
   inset: -9% -4%;
+  display: grid;
+  place-items: center;
   background:
-    radial-gradient(ellipse 35% 41% at 65% 41%, #f6cfac70, transparent),
-    radial-gradient(ellipse 34% 38% at 34% 53%, #95765b29, transparent),
-    radial-gradient(ellipse 33% 5% at 50% 91%, #56381a15, transparent);
+    radial-gradient(ellipse 36% 40% at 61% 43%, #f4bf8d9c, transparent),
+    radial-gradient(ellipse 35% 40% at 35% 52%, #ce906e42, transparent),
+    radial-gradient(ellipse 26% 4% at 50% 90%, #56381a1c, transparent);
+}
+.portrait-light {
+  color: var(--copper);
+  width: 100%;
+  height: 100%;
+  position: absolute;
 }
 .drift {
   position: absolute;
-  inset: -7% 0 auto;
+  inset: auto;
   margin: auto;
   aspect-ratio: 330/423;
-  width: 100%;
+  width: min(100%, 450px);
+
   transform-style: preserve-3d;
 }
 .subject {
@@ -1283,9 +1271,7 @@ textarea {
   .visual {
     aspect-ratio: 0.82;
   }
-  .drift {
-    top: -2%;
-  }
+
   .tc-flow ol {
     grid-template-columns: 1fr 1fr;
   }
@@ -1304,8 +1290,7 @@ textarea {
   }
   .drift {
     width: auto;
-    height: 116%;
-    top: -8%;
+    height: 110%;
   }
   .hero::before {
     inset: 0 -4% auto;
@@ -1315,10 +1300,7 @@ textarea {
   .light {
     inset: -5% 0;
   }
-  .intro h1 {
-    font-size: min(22vw, 116px);
-    margin: 8px 0;
-  }
+
   .intro h3 {
     font-size: clamp(21px, 5.9vw, 30px);
   }

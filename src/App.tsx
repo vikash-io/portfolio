@@ -1,3 +1,5 @@
+import { LightGrid } from "./components/LightGrid";
+import { LocalTime, Notebook, ThemeSwitch } from "./components/Notebook";
 import { Portrait } from "./components/Portrait";
 import { useEffect, useState, lazy, Suspense } from "react";
 import {
@@ -66,9 +68,16 @@ function Header() {
             Résumé <ArrowUpRight size={15} />
           </a>
         </nav>
-        <a className="pill talk" onClick={() => toggle(false)} href="/contact">
-          Let’s talk <ArrowUpRight />
-        </a>
+        <div className="top-actions">
+          {!home && <ThemeSwitch home={false} />}
+          <a
+            className="pill talk"
+            onClick={() => toggle(false)}
+            href="/contact"
+          >
+            Let’s talk <ArrowUpRight />
+          </a>
+        </div>
         <button
           className="toggle"
           aria-label="Toggle navigation"
@@ -101,28 +110,11 @@ function Social() {
 function Hero() {
   return (
     <section className="hero">
+      <ThemeSwitch home />
       <div className="intro">
-        <div className="eyebrow">
-          <MapPin />
-          {me.location}
-        </div>
-        <h1>
-          VIKASH<span>.</span>
-        </h1>
-        <h3>
-          Building Intelligent Systems.
-          <br />
-          Engineering Ideas Into Reality.
-        </h3>
-        <div className="roles">
-          AI Developer <b>|</b> Full-Stack Developer <b>|</b> Computer Science
-          Engineer
-        </div>
-        <p>
-          I am a Computer Science and Engineering student passionate about
-          artificial intelligence, software development and building meaningful
-          technology products.
-        </p>
+        <LocalTime />
+        <Notebook />
+        <p>Building Intelligent Systems. Engineering Ideas Into Reality.</p>
         <div className="actions">
           <a href="/projects" className="pill">
             Explore My Projects <ArrowDownRight />
@@ -234,6 +226,12 @@ function Profile() {
       </div>
       <div>
         <h3>I study Computer Science and Engineering at {me.shortCollege}.</h3>
+        <p>
+          I am a Computer Science and Engineering student passionate about
+          artificial intelligence, software development and building meaningful
+          technology products.
+        </p>
+
         <p>
           I build software and experiment with hardware. One project started
           with a question about how to check citations in legal documents.
@@ -524,6 +522,7 @@ function Content() {
     return (
       <>
         <Hero />
+        <LightGrid />
         <Work />
         <Profile />
       </>
