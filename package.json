@@ -3,9 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/build-static.mjs && python3 scripts/serve-dist.py",
-    "build": "node scripts/build-static.mjs",
-    "start": "python3 scripts/serve-dist.py",
+    "dev": "vite",
+    "build": "vite build",
+    "start": "vite preview",
     "typecheck": "tsc --noEmit",
     "lint": "eslint"
   },

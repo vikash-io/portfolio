@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 362 330 423" width="330" height="423">
+  <defs>
+    <radialGradient id="falloff" gradientUnits="userSpaceOnUse" cx="255" cy="495" r="276" gradientTransform="translate(-102 0) scale(1.4 1)">
+      <stop stop-color="white"/>
+      <stop offset=".70" stop-color="white" stop-opacity="1"/>
+      <stop offset=".84" stop-color="white" stop-opacity=".79"/>
+      <stop offset=".96" stop-color="white" stop-opacity=".08"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation=".68"/></filter>
+    <path id="shape" fill="url(#falloff)" fill-rule="evenodd" d="
+      M231 445 Q228 433 233 422 Q240 405 254 403 Q259 397 267 400 Q279 397 292 408 L296 409 306 418 Q320 419 321 437
+      Q320 450 309 449 L308 456 L334 456 Q338 455 339 462 L340 470
+      Q343 468 345 482 L351 507 L349 533 L359 577 L368 590 L374 617
+      Q386 657 361 665 Q337 670 328 629 L340 687 L359 783 L162 784
+      Q151 718 132 684 Q126 668 132 644 Q140 611 148 586 Q151 564 157 554 C162 545 158 535 170 531
+      Q193 525 213 514 L230 508 L237 473 Q224 463 231 445 Z
+      M179 634 Q173 672 177 695 L189 714 L188 669 Z"/>
+  </defs>
+  <use href="#shape" filter="url(#soft)"/>
+</svg>
