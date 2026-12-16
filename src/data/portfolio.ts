@@ -154,9 +154,9 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Photo slideshow and now-playing firmware examples",
     ],
     techStack: ["ESP32", "C++", "PlatformIO"],
-    githubUrl: "https://github.com/gokulraj381/goofy",
+    githubUrl: "https://github.com/vikash-io/itzu",
     flow: ["Buttons or touch", "ESP32", "Animated eyes"],
-    links: [["Product showcase source", "https://github.com/vikash-io/itzu"]],
+    links: [["Live website", "https://itzuu.vercel.app/"]],
     gallery: [
       ["goofy-studio-front.jpg", "Itzu front view"],
       ["goofy-eyes-in-hand.jpg", "Companion in hand"],
